@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Calcolatore di subnet IPv4 e IPv6: rete, host, broadcast, wildcard e subnet.">
+  <title>IPcalc — Calcolatore di subnet</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="IPcalc, pagina iniziale"><span class="brand-mark">IP</span><span>ipcalc<span class="brand-dot">.</span></span></a>
+    <span class="top-note">Calcolatore di subnet</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">NETWORK TOOLKIT</p>
+      <h1>La tua rete,<br><span>in chiaro.</span></h1>
+      <p class="lead">Calcola indirizzi, maschere e subnet IPv4 o IPv6. I dati restano nel browser.</p>
+    </section>
+
+    <section class="calculator panel" aria-labelledby="calc-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">CALCOLATORE</p><h2 id="calc-title">Parametri di rete</h2></div>
+        <div class="family-switch" role="group" aria-label="Versione IP">
+          <button type="button" class="family-button selected" data-family="4" aria-pressed="true">IPv4</button>
+          <button type="button" class="family-button" data-family="6" aria-pressed="false">IPv6</button>
+        </div>
+      </div>
+
+      <form id="calc-form" novalidate>
+        <div class="form-grid">
+          <label class="field field-address" for="address"><span>Indirizzo IP</span>
+            <input id="address" name="address" autocomplete="off" spellcheck="false" placeholder="192.168.10.25" value="192.168.10.25" required>
+          </label>
+          <label class="field" for="prefix"><span>Prefisso o netmask</span>
+            <input id="prefix" name="prefix" autocomplete="off" spellcheck="false" placeholder="/24 oppure 255.255.255.0" value="24">
+          </label>
+          <label class="field" for="target-prefix"><span>Prefisso subnet <small>facoltativo</small></span>
+            <input id="target-prefix" name="target-prefix" autocomplete="off" spellcheck="false" placeholder="es. 26">
+          </label>
+        </div>
+        <div class="form-actions">
+          <p class="hint" id="input-hint">Accetta CIDR, netmask IPv4 o wildcard.</p>
+          <button class="primary-button" type="submit"><span aria-hidden="true">↗</span> Calcola rete</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" aria-label="Risultati del calcolo" hidden>
+      <div class="results-heading">
+        <div><p class="eyebrow">RISULTATO</p><h2 id="result-title">Riepilogo rete</h2></div>
+        <button id="copy-all" class="quiet-button" type="button">Copia riepilogo</button>
+      </div>
+      <div id="cards" class="cards"></div>
+      <details class="binary panel">
+        <summary><span>Rappresentazione binaria</span><span class="summary-hint">Mostra dettaglio</span></summary>
+        <div id="binary-output" class="binary-output"></div>
+      </details>
+      <section id="subnet-section" class="subnet-panel panel" hidden>
+        <div class="panel-heading compact"><div><p class="eyebrow">PIANIFICAZIONE</p><h2 id="subnet-title">Subnet</h2></div><span id="subnet-count" class="count-pill"></span></div>
+        <p id="subnet-note" class="hint"></p>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Rete</th><th>Intervallo</th><th>Host</th></tr></thead><tbody id="subnet-rows"></tbody></table></div>
+      </section>
+      <p class="privacy-note"><span aria-hidden="true">●</span> Calcolo eseguito localmente nel browser.</p>
+    </section>
+
+    <footer><span>IPcalc Web · interfaccia sperimentale</span><a href="https://github.com/danielegobbo/ipcalc" target="_blank" rel="noreferrer">Codice sorgente ↗</a></footer>
+  </main>
+</body>
+</html>
